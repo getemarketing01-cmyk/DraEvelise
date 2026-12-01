@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê Facial · Dra. Evelise Borin</title>
+<meta name="description" content="Ateliê Facial da Dra. Evelise Borin, odontologia estética em Imperatriz–MA: lentes de contato dental, laminados cerâmicos, retrabalho de lentes com laser Er:YAG e reabilitação oral.">
+<link rel="icon" href="logo/02-monograma-EB_rosegold.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: técnica com poesia contida — calma, segura, primeira pessoa da Dra.
+   IDEA: um ateliê de alta-costura do sorriso: a peça cerâmica sobre a mesa, depois no rosto.
+   PICTURE: as lentes reais recortadas, deitadas num fundo infinito, que sobem e se encaixam no sorriso.
+   COLOUR/TYPE: porcelana + café + rosé gold (KV); Playfair Display sente, Josefin Sans explica.
+   LAYOUT: capítulos em tela cheia alternando café e porcelana; um pin por ideia, nada repetido. */
+:root{color-scheme:light;
+--cafe:#231A16;--cacau:#4D352D;--rose:#B87A5E;--nude:#E9D6CF;--porc:#F7F1ED;
+--bg:#F7F1ED;--bg2:#EFE2DB;--ink:#231A16;--muted:#6E5A52;--acc:#8E5840;--line:rgba(184,122,94,.38);
+--serif:"Playfair Display",Georgia,serif;--sans:"Josefin Sans","Futura",system-ui,sans-serif;--pad:max(5vw,20px);
+--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;line-height:1.08}
+p{margin:0}
+em{font-style:italic;color:var(--rose)}
+.label{font:600 12px/1.3 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+.dark{background:var(--cafe);color:#F7F1ED;--acc:#D4A088;--muted:#C9B3AA;--line:rgba(184,122,94,.45)}
+.dark em{color:#CF9576}
+.h2{font-size:clamp(34px,5vw,64px)}
+.lede{font-size:clamp(17px,1.35vw,19px);color:var(--muted);max-width:50ch}
+.wrap{max-width:1240px;margin:0 auto}
+section{position:relative}
+.band{padding:clamp(96px,12vw,168px) var(--pad)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--rose);color:#fff;text-decoration:none;font:600 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .5s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cafe);transform:translateY(101%);transition:transform .55s var(--ease)}
+.btn:hover::before{transform:none}
+.dark .btn::before{background:#F7F1ED}.dark .btn:hover{color:var(--cafe)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px var(--rose)}
+.btn.ghost::before{background:var(--rose)}.btn.ghost:hover{color:#fff}
+.link{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:20px 0;border-bottom:1px solid var(--line);transition:border-color .4s}
+.link:hover{border-color:var(--rose)}
+.ctas{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center}
+
+/* loader: o traço da assinatura se desenha */
+#loader{position:fixed;inset:0;z-index:100;background:var(--cafe);display:grid;place-items:center;animation:lift 1s var(--ease) 2.2s forwards}
+#loader svg{width:min(300px,58vw)}
+#loader path{fill:transparent;stroke:#B87A5E;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.6s cubic-bezier(.6,0,.3,1) .15s forwards,fillin .6s ease 1.55s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}@keyframes fillin{to{fill:#B87A5E}}
+@keyframes lift{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;padding:16px var(--pad);color:#F7F1ED;transition:background .5s,padding .5s}
+.nav.solid{background:rgba(35,26,22,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:10px}
+.brand img{height:38px;width:auto}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{font:400 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:12px 0;opacity:.85;transition:opacity .3s,color .3s}
+.links a:hover{opacity:1;color:#D4A088}
+.nav>.btn{min-height:44px;padding:0 20px;font-size:11px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid rgba(247,241,237,.4);color:inherit;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;min-height:44px;padding:0 16px;cursor:pointer}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--rose);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+@media(max-width:1020px){.links{display:none}.burger{display:block}.nav>.btn{display:none}
+ .links.open{display:flex;position:fixed;inset:0;z-index:-1;background:var(--cafe);flex-direction:column;justify-content:center;align-items:center;gap:4px;margin:0}
+ .links.open a{font:400 30px/1.3 var(--serif);letter-spacing:0;text-transform:none}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:5vw;padding:120px var(--pad) 70px;overflow:hidden}
+.hero-sym{position:absolute;right:-10vw;top:10vh;width:72vw;max-width:1100px;opacity:.75;pointer-events:none}
+.hero-sym path,.draw path{fill:none;stroke:var(--rose);stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1}
+.hero-copy{position:relative;z-index:2}
+.h-display{font-size:clamp(48px,7.4vw,116px);line-height:.98;letter-spacing:-.01em;margin-bottom:32px}
+.line{display:block;overflow:hidden;padding-bottom:.08em}
+.line>*{display:inline-block}
+.hero .lede{margin-bottom:38px}
+.hero-img{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;z-index:1}
+.hero-img img{width:100%;height:112%;object-fit:cover;object-position:50% 20%}
+.hero-img figcaption{position:absolute;left:20px;bottom:18px;font:600 10px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#E9D6CF;z-index:2}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(35,26,22,.6))}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:108px}.hero-img{max-width:440px;width:100%}.hero-sym{width:150vw;top:34vh;opacity:.3}}
+
+/* cena das lentes */
+.ls{height:100svh;overflow:hidden}
+.ls-stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#FDFAF7 0%,#F3E8E2 48%,#E5D3CA 100%)}
+.ls-stage::before{content:"";position:absolute;left:-10%;right:-10%;top:44%;height:2px;background:linear-gradient(90deg,transparent,rgba(184,122,94,.12),transparent);filter:blur(1px)}
+.ls-dark{position:absolute;inset:0;background:var(--cafe);opacity:0}
+.ls-smile{position:absolute;opacity:0;will-change:opacity,transform}
+.ls-smile img{width:100%;height:100%;object-fit:cover}
+.ls-table{position:absolute;inset:0;transform-style:preserve-3d;perspective:1100px}
+.lens{position:absolute;left:0;top:0;height:200px;will-change:transform,opacity}
+.lens img{height:200px;width:auto;position:relative;z-index:1;-webkit-user-drag:none;user-select:none}
+.lens .sh{position:absolute;inset:6% -8% -10% 2%;background:radial-gradient(closest-side,rgba(77,45,32,.42),rgba(77,45,32,.12) 60%,transparent);transform:translate(9%,13%);filter:blur(4px)}
+.ls-intro{position:absolute;left:0;right:0;top:clamp(96px,15vh,170px);text-align:center;padding:0 var(--pad)}
+.ls-intro h2{font-size:clamp(30px,3.8vw,56px);max-width:18ch;margin:0 auto}
+.ls-intro p:last-child{margin:18px auto 0;color:var(--muted);font-size:16px;max-width:42ch}
+.ls-scrim{position:absolute;inset:0;background:linear-gradient(rgba(35,26,22,0) 38%,rgba(35,26,22,.88) 100%);opacity:0}
+.ls-final{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,96px);text-align:center;padding:0 var(--pad);color:#F7F1ED;opacity:0}
+.ls-final h2{font-size:clamp(40px,6.2vw,96px);line-height:1}
+.ls-final h2 em{color:#E2AE90}
+.ls-final p{margin:22px auto 0;max-width:46ch;font-size:15px;color:#E4D6CF}
+.no-motion .ls-smile,.no-motion .ls-final,.no-motion .ls-scrim{opacity:1}.no-motion .ls-intro,.no-motion .ls-table{display:none}
+
+/* consciência */
+.words{font:400 clamp(28px,3.8vw,54px)/1.24 var(--serif);max-width:1080px}
+.words .w{opacity:.15}
+.no-motion .words .w{opacity:1}
+.myths{margin-top:clamp(80px,10vw,140px)}
+.myths-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:26px}
+.myths-head h3{font-size:clamp(26px,2.8vw,38px)}
+.myth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 6vw;padding:34px 0;border-top:1px solid var(--line);align-items:start}
+.myth:last-child{border-bottom:1px solid var(--line)}
+.m-q{position:relative;justify-self:start;font:400 italic clamp(22px,2.2vw,30px)/1.25 var(--serif);color:var(--ink);transition:color .8s .5s}
+.m-q::after{content:"";position:absolute;left:-2%;right:-2%;top:55%;height:1.5px;background:var(--rose);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--ease) .2s}
+.myth.on .m-q{color:#A8958D}.myth.on .m-q::after{transform:scaleX(1)}
+.m-a{opacity:.0;transform:translateY(14px);transition:opacity .8s .6s,transform .8s .6s}
+.myth.on .m-a{opacity:1;transform:none}
+.m-a strong{display:block;font:400 clamp(22px,2vw,28px)/1.2 var(--serif);color:var(--acc);margin-bottom:8px}
+.m-a p{color:var(--muted)}
+.no-motion .m-a{opacity:1;transform:none}
+@media(max-width:760px){.myth{grid-template-columns:1fr}}
+
+/* ordem — trilho horizontal */
+.order{overflow:hidden}
+.order-track{display:flex;height:100svh;width:max-content}
+.panel{width:100vw;height:100svh;flex:none;display:grid;align-items:center;padding:110px var(--pad) 60px;position:relative;overflow:hidden}
+.panel.intro h2{font-size:clamp(48px,7.6vw,120px);line-height:1;max-width:11ch}
+.panel.intro p{margin-top:28px;max-width:38ch;color:var(--muted);font-size:19px}
+.panel.step{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:6vw}
+.big-word{position:absolute;left:var(--pad);bottom:-.14em;font:400 italic clamp(120px,21vw,330px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(184,122,94,.4);pointer-events:none;white-space:nowrap}
+.panel figure{margin:0;height:min(70svh,620px);overflow:hidden;position:relative;z-index:1}
+.panel figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.panel .txt{position:relative;z-index:1;max-width:440px}
+.panel h3{font-size:clamp(44px,5vw,74px);margin-bottom:22px}
+.panel .txt p{color:#E4D6CF;font-size:18px}
+@media(max-width:860px){.order-track{display:block;height:auto;width:auto}.panel{width:auto;height:auto;padding:84px var(--pad)}
+ .panel.step{grid-template-columns:1fr;gap:30px}.panel figure{height:58svh}.big-word{font-size:34vw;bottom:auto;top:30px}.panel figure img{transform:none}}
+
+/* método */
+.method header{max-width:720px;margin-bottom:clamp(50px,7vw,90px)}
+.method header .lede{margin-top:22px}
+.m-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw;align-items:start}
+.m-media{position:sticky;top:12vh;height:76vh;overflow:hidden;background:var(--bg2)}
+.m-media figure{position:absolute;inset:0;margin:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease)}
+.m-media figure.on{clip-path:inset(0 0 0 0);z-index:2}
+.m-media figure.was{clip-path:inset(0 0 0 0);z-index:1}
+.m-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 2.2s cubic-bezier(.2,0,.2,1)}
+.m-media figure.on img{transform:scale(1)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{min-height:68vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:40px 0;opacity:.3;transition:opacity .6s}
+.steps li.on{opacity:1}
+.steps .n{font:400 italic 22px var(--serif);color:var(--rose);margin-bottom:12px}
+.steps h3{font-size:clamp(30px,3.2vw,46px);margin-bottom:18px}
+.steps p{color:var(--muted);max-width:44ch}
+.steps .mob{display:none}
+@media(max-width:860px){.m-grid{grid-template-columns:1fr}.m-media{display:none}.steps li{min-height:0;opacity:1;padding:44px 0}.steps .mob{display:block;margin-bottom:26px;aspect-ratio:4/5;object-fit:cover;width:100%}}
+
+/* casos */
+.cases{background:var(--bg2)}
+.c-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-bottom:40px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 20px;border:1px solid var(--line);background:none;color:var(--ink);font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .4s,color .4s}
+.tab[aria-selected=true]{background:var(--cafe);color:#F7F1ED;border-color:var(--cafe)}
+.ba{position:relative;aspect-ratio:1440/828;overflow:hidden;background:#1a1310;--p:50%;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:1px;background:#F7F1ED;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--p);width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(35,26,22,.55);backdrop-filter:blur(6px);border:1px solid rgba(247,241,237,.7);display:grid;place-items:center;color:#F7F1ED;pointer-events:none;font:400 18px var(--serif)}
+.ba .tag{position:absolute;top:16px;font:600 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#F7F1ED;background:rgba(35,26,22,.5);padding:9px 12px;pointer-events:none}
+.ba .tag.l{left:16px}.ba .tag.r{right:16px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:14px;font-size:14px;color:var(--muted)}
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:clamp(64px,8vw,110px) 0 26px}
+.gal-head h3{font-size:clamp(26px,2.8vw,38px)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:400 20px var(--serif);transition:background .3s,color .3s,border-color .3s}
+.arrows button:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:var(--rose) transparent}
+.gal figure{flex:0 0 clamp(240px,25vw,340px);margin:0;scroll-snap-align:start}
+.gal .im{overflow:hidden;aspect-ratio:855/1100;background:var(--bg)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,0,.2,1)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{font-size:14px;color:var(--muted);padding-top:12px}
+.legal{margin-top:30px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+/* retrabalho: diagnóstico */
+.rw-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px 7vw;align-items:end;padding:clamp(96px,12vw,160px) var(--pad) 0}
+.rw-head .lede{color:#E4D6CF}
+.dx{height:100svh;display:grid;align-content:center;gap:clamp(24px,4vh,44px);padding:90px var(--pad) 40px}
+.dx-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;width:100%;margin:0 auto}
+.dx-img{position:relative;margin:0;height:min(58svh,560px);aspect-ratio:1166/1340;overflow:hidden;background:#0d0a09}
+.dx-img img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:50% 0}
+.dx-img .dim{filter:grayscale(1) brightness(.42)}
+.dx-img .lit{clip-path:inset(0 0 calc(100% - var(--p,0%)) 0)}
+.scan{position:absolute;left:0;right:0;top:var(--p,0%);height:1px;background:#F2C3A7;box-shadow:0 0 12px 2px rgba(226,174,144,.85),0 0 40px 8px rgba(184,122,94,.35);transform:translateY(-1px)}
+.dx-col{list-style:none;margin:0;padding:0;display:grid;gap:clamp(18px,4vh,42px)}
+.dx-col.l{text-align:right}
+.dx-col li{position:relative;opacity:.28;transition:opacity .6s}
+.dx-col li.on{opacity:1}
+.dx-col b{display:block;font:400 clamp(20px,1.9vw,27px)/1.2 var(--serif);color:#F7F1ED;transition:color .6s}
+.dx-col li.on b{color:#E2AE90}
+.dx-col span{font-size:14px;color:#C9B3AA}
+.dx-col li::after{content:"";position:absolute;top:.75em;width:clamp(16px,2.6vw,44px);height:1px;background:var(--rose);transform:scaleX(0);transition:transform .6s var(--ease)}
+.dx-col.l li::after{right:calc(-1 * clamp(24px,4vw,64px));transform-origin:100% 50%}
+.dx-col.r li::after{left:calc(-1 * clamp(24px,4vw,64px));transform-origin:0 50%}
+.dx-col li.on::after{transform:scaleX(1)}
+.dx-q{text-align:center;font:400 clamp(24px,2.6vw,38px)/1.2 var(--serif);max-width:30ch;margin:0 auto;opacity:.15;transition:opacity .8s}
+.dx-q.on{opacity:1}
+.rw-foot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;padding:0 var(--pad) clamp(96px,12vw,160px)}
+.laser,.second{padding:clamp(28px,4vw,48px)}
+.laser{border:1px solid rgba(184,122,94,.45)}
+.laser h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:14px}
+.laser p{color:#E4D6CF}
+.laser p+p{margin-top:12px}
+.second{background:#F7F1ED;color:var(--cafe);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.second h3{font-size:clamp(26px,2.4vw,34px)}
+.second h3 em{color:#8E5840}
+.second .btn::before{background:var(--cafe)}.second .btn:hover{color:#fff}
+.no-motion .dx-col li,.no-motion .dx-q{opacity:1}.no-motion .dx-img{--p:100%}
+@media(max-width:860px){.rw-head{grid-template-columns:1fr}.dx{height:auto;padding:56px var(--pad)}
+ .dx-grid{grid-template-columns:1fr 1fr;gap:28px 20px}.dx-img{grid-column:1/-1;grid-row:1;height:auto;width:100%}.dx-col.l{text-align:left}.dx-col li{opacity:1}.dx-col li::after{display:none}
+ .dx-img{--p:100%}.dx-img .scan{animation:scanm 3.2s ease-in-out infinite}.dx-q{opacity:1}.rw-foot{grid-template-columns:1fr}}
+@keyframes scanm{0%{top:0}50%{top:100%}100%{top:0}}
+
+/* sobre */
+.about-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:7vw;align-items:center}
+.about-img{position:relative;height:min(86vh,800px);overflow:hidden}
+.about-img img{width:100%;height:118%;object-fit:cover;object-position:50% 30%}
+.about-sig{position:absolute;right:-6%;bottom:4%;width:70%;z-index:2;pointer-events:none}
+.about-sig path{stroke:#F7F1ED;stroke-width:2}
+.about h2{margin-bottom:26px}
+.about .lede{margin-bottom:40px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.tl b{font:400 italic 24px var(--serif);color:var(--acc)}
+.quote{margin:44px 0 0;font:400 italic clamp(24px,2.6vw,34px)/1.25 var(--serif)}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}.about-img{height:68svh}.tl li{grid-template-columns:72px minmax(0,1fr)}}
+
+/* ateliê */
+.atelie{background:var(--bg2)}
+.at-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:7vw;align-items:center}
+.services{list-style:none;margin:36px 0 42px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.services li{padding:16px 0;border-top:1px solid var(--line);font:400 clamp(19px,1.6vw,22px)/1.3 var(--serif)}
+.services small{display:block;font:300 14px/1.5 var(--sans);color:var(--muted);margin-top:4px}
+.at-img{height:min(80vh,720px);overflow:hidden}
+.at-img img{width:100%;height:118%;object-fit:cover}
+@media(max-width:860px){.at-grid{grid-template-columns:1fr}.services{grid-template-columns:1fr}.at-img{height:60svh}}
+
+/* dúvidas */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7vw}
+.faq-grid .lede{margin-top:22px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:400 clamp(20px,1.8vw,24px)/1.3 var(--serif);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:30px;height:30px;position:relative}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1px;background:var(--rose);transform:translate(-50%,-50%);transition:transform .5s}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+details .ans{padding:0 0 26px;color:var(--muted);max-width:60ch}
+@media(max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
+/* contato */
+.final{text-align:center;overflow:hidden}
+.final .draw{position:absolute;left:50%;top:46%;width:min(1100px,120vw);transform:translate(-50%,-50%);opacity:.28;pointer-events:none}
+.final .inner{position:relative;z-index:1;max-width:900px;margin:0 auto}
+.final h2{font-size:clamp(42px,6vw,90px);margin-bottom:26px}
+.final .lede{margin:0 auto 38px}
+.final .ctas{justify-content:center}
+.resp{margin-top:30px;font-size:14px;color:#C9B3AA;font-style:italic}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:72px;text-align:left;border-top:1px solid rgba(184,122,94,.4);padding-top:28px}
+.info h4{margin:0 0 10px;font:600 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#D4A088}
+.info p,.info a{font-size:15px;color:#E4D6CF;line-height:1.7;text-decoration:none}
+.info a:hover{color:#fff;text-decoration:underline}
+@media(max-width:700px){.info{grid-template-columns:1fr;text-align:center}}
+footer{background:#1A1310;color:#C9B3AA;padding:56px var(--pad) 40px;display:grid;gap:26px;justify-items:center;text-align:center}
+footer img{width:160px}
+footer p{font:600 10px/1.9 var(--sans);letter-spacing:.28em;text-transform:uppercase}
+.no-motion .hero-sym path,.no-motion .draw path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){#loader{display:none}.hero-sym path,.draw path{stroke-dashoffset:0}.m-media figure,.m-q,.m-q::after,.m-a{transition:none}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><svg viewBox="18.19 105.73 813.41 468.32"><path pathLength="1" d="M 72.128906 383.964844 C 90.46875 332.660156 127.441406 281.921875 174.339844 244.214844 C 221.234375 206.503906 277.929688 181.863281 335.660156 181.863281 C 382.839844 181.863281 419.121094 195.664062 443.734375 219.867188 C 468.351562 244.074219 481.617188 278.972656 481.617188 322.433594 C 481.617188 392.078125 455.289062 450.246094 411.894531 489.347656 C 397.835938 501.976562 384.285156 510.292969 375.332031 513.0625 C 370.855469 514.449219 367.765625 514.246094 366.660156 513.761719 C 366.109375 513.519531 365.917969 513.347656 365.636719 512.855469 C 365.355469 512.363281 365.03125 511.425781 364.988281 509.816406 C 364.8125 504.785156 367.742188 496.984375 374.054688 487.609375 C 380.367188 478.238281 389.796875 467.3125 401.425781 455.351562 C 424.679688 431.433594 456.695312 403.3125 490.488281 373.4375 C 538.890625 330.960938 575.429688 285.144531 594.480469 249.550781 C 598.988281 241.285156 601.835938 234.722656 603.300781 229.4375 C 604.035156 226.796875 604.441406 224.472656 604.40625 222.214844 C 604.371094 219.957031 603.898438 217.539062 602.125 215.5 C 601.238281 214.480469 600.03125 213.664062 598.789062 213.214844 C 597.550781 212.769531 596.308594 212.65625 595.175781 212.71875 C 592.90625 212.84375 590.964844 213.589844 588.984375 214.609375 C 585.027344 216.644531 580.859375 220 576.207031 224.652344 C 557.574219 243.035156 541.222656 267.035156 529.457031 293.257812 C 517.691406 319.480469 510.503906 347.933594 510.503906 375.3125 C 510.503906 420.96875 521.457031 459.667969 543.503906 487.164062 C 565.550781 514.660156 598.753906 530.472656 641.183594 530.472656 C 677.648438 530.472656 709.527344 515.40625 734.484375 489.816406 C 759.441406 464.226562 777.660156 428.222656 787.875 385.867188 C 788.566406 383 786.800781 380.117188 783.9375 379.425781 C 781.070312 378.738281 778.1875 380.5 777.496094 383.363281 C 767.636719 424.246094 750.113281 458.503906 726.84375 482.363281 C 703.574219 506.222656 674.738281 519.800781 641.183594 519.800781 C 601.359375 519.800781 571.890625 505.503906 551.832031 480.488281 C 531.769531 455.46875 521.179688 419.257812 521.179688 375.3125 C 521.179688 349.8125 527.949219 322.695312 539.195312 297.628906 C 550.441406 272.5625 566.160156 249.558594 583.730469 232.226562 C 587.917969 228.039062 591.585938 225.273438 593.871094 224.097656 C 595.011719 223.511719 595.792969 223.375 595.773438 223.375 C 595.761719 223.375 595.53125 223.386719 595.164062 223.253906 C 594.800781 223.125 594.34375 222.820312 594.070312 222.503906 C 593.523438 221.871094 593.722656 221.640625 593.734375 222.378906 C 593.746094 223.117188 593.570312 224.59375 593.015625 226.585938 C 591.910156 230.574219 589.375 236.621094 585.089844 244.476562 C 566.910156 278.445312 530.984375 323.699219 483.433594 365.425781 C 449.644531 395.296875 417.519531 423.484375 393.769531 447.914062 C 381.894531 460.128906 372.109375 471.390625 365.199219 481.648438 C 358.292969 491.90625 354.003906 501.179688 354.316406 510.144531 C 354.394531 513.023438 355.003906 515.769531 356.375 518.164062 C 357.746094 520.554688 359.925781 522.464844 362.375 523.539062 C 367.265625 525.683594 372.683594 525.054688 378.488281 523.257812 C 390.101562 519.664062 404.210938 510.597656 419.035156 497.28125 C 464.757812 456.082031 492.289062 394.777344 492.289062 322.433594 C 492.289062 276.785156 478.136719 238.726562 451.21875 212.257812 C 424.300781 185.789062 384.933594 171.191406 335.660156 171.1875 C 274.902344 171.191406 216.046875 196.980469 167.648438 235.894531 C 119.253906 274.8125 81.191406 326.894531 62.078125 380.371094 C 61.085938 383.148438 62.53125 386.199219 65.304688 387.191406 C 68.082031 388.183594 71.136719 386.738281 72.128906 383.964844 Z M 72.128906 383.964844"/><path pathLength="1" d="M 545.023438 157.675781 C 545.023438 162.300781 541.273438 166.046875 536.652344 166.046875 C 532.027344 166.046875 528.277344 162.300781 528.277344 157.675781 C 528.277344 153.050781 532.027344 149.304688 536.652344 149.304688 C 541.273438 149.304688 545.023438 153.050781 545.023438 157.675781"/></svg></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+ <a class="brand" href="#top" aria-label="Dra. Evelise Borin, início"><img src="logo/02-monograma-EB_branco.svg" alt="" width="49" height="38"></a>
+ <nav class="links" id="menu">
+  <a href="#consciencia">Consciência</a><a href="#metodo">Método</a><a href="#casos">Casos</a><a href="#retrabalho">Retrabalho</a><a href="#dra">A Dra.</a><a href="#duvidas">Dúvidas</a>
+ </nav>
+ <a class="btn" data-cta href="#contato">Agendar avaliação</a>
+ <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+<section class="hero dark" id="top">
+ <div class="hero-sym" aria-hidden="true"><svg viewBox="18.19 105.73 813.41 468.32"><path pathLength="1" d="M 72.128906 383.964844 C 90.46875 332.660156 127.441406 281.921875 174.339844 244.214844 C 221.234375 206.503906 277.929688 181.863281 335.660156 181.863281 C 382.839844 181.863281 419.121094 195.664062 443.734375 219.867188 C 468.351562 244.074219 481.617188 278.972656 481.617188 322.433594 C 481.617188 392.078125 455.289062 450.246094 411.894531 489.347656 C 397.835938 501.976562 384.285156 510.292969 375.332031 513.0625 C 370.855469 514.449219 367.765625 514.246094 366.660156 513.761719 C 366.109375 513.519531 365.917969 513.347656 365.636719 512.855469 C 365.355469 512.363281 365.03125 511.425781 364.988281 509.816406 C 364.8125 504.785156 367.742188 496.984375 374.054688 487.609375 C 380.367188 478.238281 389.796875 467.3125 401.425781 455.351562 C 424.679688 431.433594 456.695312 403.3125 490.488281 373.4375 C 538.890625 330.960938 575.429688 285.144531 594.480469 249.550781 C 598.988281 241.285156 601.835938 234.722656 603.300781 229.4375 C 604.035156 226.796875 604.441406 224.472656 604.40625 222.214844 C 604.371094 219.957031 603.898438 217.539062 602.125 215.5 C 601.238281 214.480469 600.03125 213.664062 598.789062 213.214844 C 597.550781 212.769531 596.308594 212.65625 595.175781 212.71875 C 592.90625 212.84375 590.964844 213.589844 588.984375 214.609375 C 585.027344 216.644531 580.859375 220 576.207031 224.652344 C 557.574219 243.035156 541.222656 267.035156 529.457031 293.257812 C 517.691406 319.480469 510.503906 347.933594 510.503906 375.3125 C 510.503906 420.96875 521.457031 459.667969 543.503906 487.164062 C 565.550781 514.660156 598.753906 530.472656 641.183594 530.472656 C 677.648438 530.472656 709.527344 515.40625 734.484375 489.816406 C 759.441406 464.226562 777.660156 428.222656 787.875 385.867188 C 788.566406 383 786.800781 380.117188 783.9375 379.425781 C 781.070312 378.738281 778.1875 380.5 777.496094 383.363281 C 767.636719 424.246094 750.113281 458.503906 726.84375 482.363281 C 703.574219 506.222656 674.738281 519.800781 641.183594 519.800781 C 601.359375 519.800781 571.890625 505.503906 551.832031 480.488281 C 531.769531 455.46875 521.179688 419.257812 521.179688 375.3125 C 521.179688 349.8125 527.949219 322.695312 539.195312 297.628906 C 550.441406 272.5625 566.160156 249.558594 583.730469 232.226562 C 587.917969 228.039062 591.585938 225.273438 593.871094 224.097656 C 595.011719 223.511719 595.792969 223.375 595.773438 223.375 C 595.761719 223.375 595.53125 223.386719 595.164062 223.253906 C 594.800781 223.125 594.34375 222.820312 594.070312 222.503906 C 593.523438 221.871094 593.722656 221.640625 593.734375 222.378906 C 593.746094 223.117188 593.570312 224.59375 593.015625 226.585938 C 591.910156 230.574219 589.375 236.621094 585.089844 244.476562 C 566.910156 278.445312 530.984375 323.699219 483.433594 365.425781 C 449.644531 395.296875 417.519531 423.484375 393.769531 447.914062 C 381.894531 460.128906 372.109375 471.390625 365.199219 481.648438 C 358.292969 491.90625 354.003906 501.179688 354.316406 510.144531 C 354.394531 513.023438 355.003906 515.769531 356.375 518.164062 C 357.746094 520.554688 359.925781 522.464844 362.375 523.539062 C 367.265625 525.683594 372.683594 525.054688 378.488281 523.257812 C 390.101562 519.664062 404.210938 510.597656 419.035156 497.28125 C 464.757812 456.082031 492.289062 394.777344 492.289062 322.433594 C 492.289062 276.785156 478.136719 238.726562 451.21875 212.257812 C 424.300781 185.789062 384.933594 171.191406 335.660156 171.1875 C 274.902344 171.191406 216.046875 196.980469 167.648438 235.894531 C 119.253906 274.8125 81.191406 326.894531 62.078125 380.371094 C 61.085938 383.148438 62.53125 386.199219 65.304688 387.191406 C 68.082031 388.183594 71.136719 386.738281 72.128906 383.964844 Z M 72.128906 383.964844"/><path pathLength="1" d="M 545.023438 157.675781 C 545.023438 162.300781 541.273438 166.046875 536.652344 166.046875 C 532.027344 166.046875 528.277344 162.300781 528.277344 157.675781 C 528.277344 153.050781 532.027344 149.304688 536.652344 149.304688 C 541.273438 149.304688 545.023438 153.050781 545.023438 157.675781"/></svg></div>
+ <div class="hero-copy">
+  <p class="label" data-in>Ateliê Facial · Odontologia estética · Imperatriz–MA</p>
+  <h1 class="h-display"><span class="line"><span>Sorriso não</span></span><span class="line"><span>se compra.</span></span><span class="line"><em>Se planeja.</em></span></h1>
+  <p class="lede" data-in>Lentes de contato dental, laminados cerâmicos e reabilitação oral desenhados peça a peça para o seu rosto.</p>
+  <div class="ctas" data-in><a class="btn" data-cta href="#contato">Agendar consulta de diagnóstico</a><a class="link" href="#metodo">Conhecer o método</a></div>
+ </div>
+ <figure class="hero-img"><img src="img/dra-retrato.webp" alt="Retrato da Dra. Evelise Borin" width="1023" height="1023" fetchpriority="high"><figcaption>Dra. Evelise Borin · CRO/MA 4061</figcaption></figure>
+</section>
+
+<section class="ls" id="naturalidade" aria-label="Da peça ao sorriso">
+ <div class="ls-stage">
+  <div class="ls-dark"></div>
+  <div class="ls-smile"><img src="img/sorriso-frontal.webp" alt="Sorriso com lentes cerâmicas de aparência natural" width="2400" height="1598"></div>
+  <div class="ls-table" aria-hidden="true"></div>
+  <div class="ls-intro"><p class="label">Parece seu. Porque é.</p><h2>Cada lente é desenhada para <em>um único sorriso.</em></h2><p>Forma, translucidez e proporção pensadas peça a peça.</p></div>
+  <div class="ls-scrim"></div>
+  <div class="ls-final"><h2>Naturalidade não é sorte. <em>É planejamento.</em></h2><p>Quando a lente chama atenção demais, algo deu errado. O melhor laminado é aquele que você esquece que está ali.</p></div>
+ </div>
+</section>
+
+<section class="band" id="consciencia">
+ <div class="wrap">
+  <p class="label">Antes de tudo, consciência</p>
+  <p class="words">Lente de contato dental não é produto de prateleira. É uma decisão clínica de longo prazo. A estética é o que aparece. O planejamento é o que sustenta.</p>
+  <div class="myths">
+   <div class="myths-head"><h3>O que se ouve <em>e o que eu digo</em></h3></div>
+   <div class="myth"><p class="m-q">“Quanto mais branco, mais bonito.”</p><div class="m-a"><strong>Branco de quem?</strong><p>A cor depende da pele, dos olhos, da idade, dos dentes vizinhos e da sua rotina. Eu testo no mock-up, na luz real.</p></div></div>
+   <div class="myth"><p class="m-q">“Lente sempre desgasta o dente.”</p><div class="m-a"><strong>Desgaste não é regra.</strong><p>As lentes atuais são ultrafinas. Muitas vezes o preparo é mínimo e controlado. Só sei avaliando o seu caso.</p></div></div>
+   <div class="myth"><p class="m-q">“Toda lente é igual.”</p><div class="m-a"><strong>Lente de catálogo, sim.</strong><p>Ela deixa os dentes iguais, opacos e volumosos. Aqui, textura e proporção são desenhadas para o seu rosto.</p></div></div>
+   <div class="myth"><p class="m-q">“Depois de alguns anos, tem que trocar.”</p><div class="m-a"><strong>O tempo não decide a troca.</strong><p>Quem decide é o que a boca mostra: adaptação, gengiva, mordida, trinca. Com manutenção, o cuidado é contínuo.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="order dark" id="ordem" aria-label="Rosto, lábio e mordida">
+ <div class="order-track">
+  <div class="panel intro"><div><p class="label">A lógica do planejamento</p><h2>Rosto. Lábio. Mordida. <em>Nessa ordem.</em></h2><p>Antes de desenhar um dente, eu olho tudo o que está em volta dele.</p></div></div>
+  <article class="panel step"><span class="big-word" aria-hidden="true">Rosto</span><figure><img src="img/sorriso-lateral.webp" alt="Sorriso em perfil em harmonia com o rosto" width="1321" height="1500" loading="lazy"></figure><div class="txt"><h3>Rosto</h3><p>O sorriso precisa conversar com o formato do rosto, a idade e a expressão de quem usa. Não existe um sorriso certo. Existe o seu.</p></div></article>
+  <article class="panel step"><span class="big-word" aria-hidden="true">Lábio</span><figure><img src="img/labios.webp" alt="Lábios com lentes cerâmicas naturais" width="1293" height="715" loading="lazy"></figure><div class="txt"><h3>Lábio</h3><p>Eu observo o lábio em repouso, falando e sorrindo. É ele que diz quanto do dente deve aparecer e o volume que a lente pode ter.</p></div></article>
+  <article class="panel step"><span class="big-word" aria-hidden="true">Mordida</span><figure><img src="img/mordida.webp" alt="Detalhe lateral da mordida com lentes cerâmicas" width="937" height="1400" loading="lazy"></figure><div class="txt"><h3>Mordida</h3><p>Estética sem função é um planejamento incompleto. A mordida decide a forma, o comprimento e a longevidade de cada peça.</p></div></article>
+ </div>
+</section>
+
+<section class="band method" id="metodo">
+ <div class="wrap">
+  <header><p class="label">O método do Ateliê</p><h2 class="h2">Como um sorriso é <em>desenhado</em></h2><p class="lede">Sem atalhos. Sem exageros. Sem pular o que sustenta o resultado.</p></header>
+  <div class="m-grid">
+   <div class="m-media">
+    <figure class="on"><img src="img/consulta.webp" alt="A Dra. Evelise conversando com uma paciente" width="843" height="1500" loading="lazy"></figure>
+    <figure><img src="img/bastidor.webp" alt="Planejamento com fotos e modelo impresso" width="1284" height="1370" loading="lazy"></figure>
+    <figure><img src="img/atendimento.webp" alt="A Dra. Evelise avaliando o sorriso da paciente" width="1125" height="1500" loading="lazy"></figure>
+    <figure><img src="img/lentes-modelo.webp" alt="Lentes cerâmicas no modelo" width="1770" height="1800" loading="lazy"></figure>
+    <figure><img src="img/equipe.webp" alt="A equipe do Ateliê em atendimento" width="1125" height="1500" loading="lazy"></figure>
+   </div>
+   <ol class="steps">
+    <li class="on"><img class="mob" src="img/consulta.webp" alt="" loading="lazy" width="843" height="1500"><span class="n">i.</span><h3>Escuta e diagnóstico</h3><p>Começo ouvindo o que incomoda você. Depois observo dentes, gengiva, mordida e rosto, em repouso, falando e sorrindo.</p></li>
+    <li><img class="mob" src="img/bastidor.webp" alt="" loading="lazy" width="1284" height="1370"><span class="n">ii.</span><h3>Planejamento digital</h3><p>Fotos, escaneamento e modelos impressos transformam o diagnóstico em projeto. É aqui que forma, proporção e cor começam a ser decididas.</p></li>
+    <li><img class="mob" src="img/atendimento.webp" alt="" loading="lazy" width="1125" height="1500"><span class="n">iii.</span><h3>Mock-up</h3><p>Você vê e sente o novo sorriso antes de qualquer etapa definitiva. Eu mostro o que cada escolha significa no seu rosto, e a decisão é sua.</p></li>
+    <li><img class="mob" src="img/lentes-modelo.webp" alt="" loading="lazy" width="1770" height="1800"><span class="n">iv.</span><h3>A peça e a cimentação</h3><p>Cada lente é feita peça a peça e cimentada com precisão, para parecer sua.</p></li>
+    <li><img class="mob" src="img/equipe.webp" alt="" loading="lazy" width="1125" height="1500"><span class="n">v.</span><h3>Acompanhamento</h3><p>Longevidade é dividida. Eu entrego planejamento, técnica e acompanhamento. Você entrega cuidado e presença nos retornos.</p></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band cases" id="casos">
+ <div class="wrap">
+  <div class="c-head"><div><p class="label">Casos do Ateliê</p><h2 class="h2">Antes e <em>depois</em></h2></div>
+   <div class="tabs" role="tablist" aria-label="Escolha um caso">
+    <button class="tab" role="tab" aria-selected="true" data-case="caso1" data-ratio="1440/828">Caso um</button>
+    <button class="tab" role="tab" aria-selected="false" data-case="caso2" data-ratio="1440/634">Caso dois</button>
+   </div></div>
+  <div class="ba">
+   <img class="after" src="img/caso1-depois.webp" alt="Depois do tratamento" loading="lazy">
+   <img class="before" src="img/caso1-antes.webp" alt="Antes do tratamento" loading="lazy">
+   <span class="tag l">Antes</span><span class="tag r">Depois</span>
+   <span class="bar"></span><span class="knob" aria-hidden="true">↔</span>
+   <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+  </div>
+  <div class="ba-note"><span>Arraste para comparar.</span><span>Dra. Evelise Borin · CRO/MA 4061</span></div>
+  <div class="gal-head"><h3>Mais casos</h3><div class="arrows"><button type="button" data-g="-1" aria-label="Caso anterior">←</button><button type="button" data-g="1" aria-label="Próximo caso">→</button></div></div>
+  <div class="gal" tabindex="0" aria-label="Galeria de antes e depois"></div>
+  <p class="legal">Cada caso é avaliado individualmente. Resultados variam de acordo com cada caso.</p>
+ </div>
+</section>
+
+<section class="dark rwk" id="retrabalho">
+ <div class="wrap rw-head">
+  <div><p class="label">Troca e retrabalho de lentes</p><h2 class="h2" data-up>Já fez lente e <em>não se reconhece?</em></h2></div>
+  <p class="lede" data-up>Antes de trocar, eu preciso entender por que o resultado não ficou como você esperava. Cada uma destas perguntas muda o caminho.</p>
+ </div>
+ <div class="dx">
+  <div class="dx-grid">
+   <ul class="dx-col l">
+    <li data-t=".08"><b>Volume e formato</b><span>As peças respeitam o lábio?</span></li>
+    <li data-t=".4"><b>Gengiva</b><span>A moldura do sorriso está certa?</span></li>
+    <li data-t=".72"><b>Adaptação</b><span>Há trincas ou infiltrações?</span></li>
+   </ul>
+   <figure class="dx-img" aria-hidden="true">
+    <img class="dim" src="img/arcada-preto.webp" alt="" width="1166" height="1500" loading="lazy">
+    <img class="lit" src="img/arcada-preto.webp" alt="" width="1166" height="1500" loading="lazy">
+    <span class="scan"></span>
+   </figure>
+   <ul class="dx-col r">
+    <li data-t=".24"><b>Cor e translucidez</b><span>O branco conversa com você?</span></li>
+    <li data-t=".56"><b>Mordida e função</b><span>A forma acompanha a mordida?</span></li>
+    <li data-t=".86"><b>O seu rosto, hoje</b><span>O que mudou desde a primeira vez?</span></li>
+   </ul>
+  </div>
+  <p class="dx-q">O problema não é trocar. <em>É trocar sem descobrir por que deu errado.</em></p>
+ </div>
+ <div class="wrap rw-foot">
+  <div class="laser" data-up>
+   <p class="label">Quando a remoção é indicada</p>
+   <h3>Laser de Érbio <em>(Er:YAG)</em></h3>
+   <p>Uso o laser como recurso auxiliar, para remover de forma mais controlada e preservar ao máximo o seu dente.</p>
+   <p>Não prometo remoção sem desgaste: o resultado depende da cerâmica, do cimento, da espessura e do dente.</p>
+  </div>
+  <div class="second" data-up>
+   <h3>Segunda opinião não é desconfiança. <em>É maturidade.</em></h3>
+   <a class="btn" data-cta data-msg="Olá! Já tenho lentes/facetas e gostaria de uma segunda opinião." href="#contato">Quero uma segunda opinião</a>
+  </div>
+ </div>
+</section>
+
+<section class="band about" id="dra">
+ <div class="wrap about-grid">
+  <div class="about-img">
+   <img src="img/dra-sentada.webp" alt="A Dra. Evelise Borin no consultório" width="901" height="1600" loading="lazy">
+   <svg class="about-sig draw" viewBox="18.19 105.73 813.41 468.32" aria-hidden="true"><path pathLength="1" d="M 72.128906 383.964844 C 90.46875 332.660156 127.441406 281.921875 174.339844 244.214844 C 221.234375 206.503906 277.929688 181.863281 335.660156 181.863281 C 382.839844 181.863281 419.121094 195.664062 443.734375 219.867188 C 468.351562 244.074219 481.617188 278.972656 481.617188 322.433594 C 481.617188 392.078125 455.289062 450.246094 411.894531 489.347656 C 397.835938 501.976562 384.285156 510.292969 375.332031 513.0625 C 370.855469 514.449219 367.765625 514.246094 366.660156 513.761719 C 366.109375 513.519531 365.917969 513.347656 365.636719 512.855469 C 365.355469 512.363281 365.03125 511.425781 364.988281 509.816406 C 364.8125 504.785156 367.742188 496.984375 374.054688 487.609375 C 380.367188 478.238281 389.796875 467.3125 401.425781 455.351562 C 424.679688 431.433594 456.695312 403.3125 490.488281 373.4375 C 538.890625 330.960938 575.429688 285.144531 594.480469 249.550781 C 598.988281 241.285156 601.835938 234.722656 603.300781 229.4375 C 604.035156 226.796875 604.441406 224.472656 604.40625 222.214844 C 604.371094 219.957031 603.898438 217.539062 602.125 215.5 C 601.238281 214.480469 600.03125 213.664062 598.789062 213.214844 C 597.550781 212.769531 596.308594 212.65625 595.175781 212.71875 C 592.90625 212.84375 590.964844 213.589844 588.984375 214.609375 C 585.027344 216.644531 580.859375 220 576.207031 224.652344 C 557.574219 243.035156 541.222656 267.035156 529.457031 293.257812 C 517.691406 319.480469 510.503906 347.933594 510.503906 375.3125 C 510.503906 420.96875 521.457031 459.667969 543.503906 487.164062 C 565.550781 514.660156 598.753906 530.472656 641.183594 530.472656 C 677.648438 530.472656 709.527344 515.40625 734.484375 489.816406 C 759.441406 464.226562 777.660156 428.222656 787.875 385.867188 C 788.566406 383 786.800781 380.117188 783.9375 379.425781 C 781.070312 378.738281 778.1875 380.5 777.496094 383.363281 C 767.636719 424.246094 750.113281 458.503906 726.84375 482.363281 C 703.574219 506.222656 674.738281 519.800781 641.183594 519.800781 C 601.359375 519.800781 571.890625 505.503906 551.832031 480.488281 C 531.769531 455.46875 521.179688 419.257812 521.179688 375.3125 C 521.179688 349.8125 527.949219 322.695312 539.195312 297.628906 C 550.441406 272.5625 566.160156 249.558594 583.730469 232.226562 C 587.917969 228.039062 591.585938 225.273438 593.871094 224.097656 C 595.011719 223.511719 595.792969 223.375 595.773438 223.375 C 595.761719 223.375 595.53125 223.386719 595.164062 223.253906 C 594.800781 223.125 594.34375 222.820312 594.070312 222.503906 C 593.523438 221.871094 593.722656 221.640625 593.734375 222.378906 C 593.746094 223.117188 593.570312 224.59375 593.015625 226.585938 C 591.910156 230.574219 589.375 236.621094 585.089844 244.476562 C 566.910156 278.445312 530.984375 323.699219 483.433594 365.425781 C 449.644531 395.296875 417.519531 423.484375 393.769531 447.914062 C 381.894531 460.128906 372.109375 471.390625 365.199219 481.648438 C 358.292969 491.90625 354.003906 501.179688 354.316406 510.144531 C 354.394531 513.023438 355.003906 515.769531 356.375 518.164062 C 357.746094 520.554688 359.925781 522.464844 362.375 523.539062 C 367.265625 525.683594 372.683594 525.054688 378.488281 523.257812 C 390.101562 519.664062 404.210938 510.597656 419.035156 497.28125 C 464.757812 456.082031 492.289062 394.777344 492.289062 322.433594 C 492.289062 276.785156 478.136719 238.726562 451.21875 212.257812 C 424.300781 185.789062 384.933594 171.191406 335.660156 171.1875 C 274.902344 171.191406 216.046875 196.980469 167.648438 235.894531 C 119.253906 274.8125 81.191406 326.894531 62.078125 380.371094 C 61.085938 383.148438 62.53125 386.199219 65.304688 387.191406 C 68.082031 388.183594 71.136719 386.738281 72.128906 383.964844 Z M 72.128906 383.964844"/><path pathLength="1" d="M 545.023438 157.675781 C 545.023438 162.300781 541.273438 166.046875 536.652344 166.046875 C 532.027344 166.046875 528.277344 162.300781 528.277344 157.675781 C 528.277344 153.050781 532.027344 149.304688 536.652344 149.304688 C 541.273438 149.304688 545.023438 153.050781 545.023438 157.675781"/></svg>
+  </div>
+  <div>
+   <p class="label">Quem cuida do seu sorriso</p>
+   <h2 class="h2" data-up>Eu não herdei só uma profissão. <em>Herdei um legado.</em></h2>
+   <p class="lede" data-up>Sou cirurgiã-dentista e filha de dentista. Meu pai foi meu guia na profissão. Chamo meu espaço de Ateliê porque cada sorriso é autoral.</p>
+   <ol class="tl">
+    <li><b>2013</b><span>Graduação em Odontologia pela FACIMP</span></li>
+    <li><b>2015</b><span>Especialização em Endodontia</span></li>
+    <li><b>2019</b><span>Especialização em Implantodontia</span></li>
+    <li><b>2020</b><span>Nasce o Ateliê, em Imperatriz</span></li>
+    <li><b>Hoje</b><span>Pós-graduanda em Dentística, Estética, Prótese e Reabilitação Oral</span></li>
+   </ol>
+   <p class="quote" data-up>Excelência sem amor é apenas técnica.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band atelie" id="atelie">
+ <div class="wrap at-grid">
+  <div>
+   <p class="label">O Ateliê</p>
+   <h2 class="h2" data-up>Um ateliê, <em>não uma clínica de catálogo.</em></h2>
+   <ul class="services">
+    <li>Lentes de contato dental</li>
+    <li>Laminados cerâmicos</li>
+    <li>Troca e retrabalho de lentes<small>Com laser Er:YAG quando indicado</small></li>
+    <li>Reabilitação oral</li>
+    <li>Implantes com guia cirúrgica</li>
+    <li>Gengivectomia e estética gengival</li>
+    <li>Clareamento e recontornos</li>
+    <li>Alinhadores invisíveis<small>Com a Dra. Thajla Azevedo</small></li>
+   </ul>
+   <a class="btn ghost" data-cta href="#contato">Agendar uma visita</a>
+  </div>
+  <div class="at-img"><img src="img/dra-consultorio.webp" alt="O consultório do Ateliê com a Dra. Evelise" width="1200" height="1600" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="band" id="duvidas">
+ <div class="wrap faq-grid">
+  <div><p class="label">Dúvidas frequentes</p><h2 class="h2" data-up>Respostas <em>honestas</em></h2><p class="lede" data-up>Dor, sangramento ou emergência pedem avaliação presencial.</p></div>
+  <div class="faq"></div>
+ </div>
+</section>
+
+<section class="band final dark" id="contato">
+ <svg class="draw" viewBox="18.19 105.73 813.41 468.32" aria-hidden="true"><path pathLength="1" d="M 72.128906 383.964844 C 90.46875 332.660156 127.441406 281.921875 174.339844 244.214844 C 221.234375 206.503906 277.929688 181.863281 335.660156 181.863281 C 382.839844 181.863281 419.121094 195.664062 443.734375 219.867188 C 468.351562 244.074219 481.617188 278.972656 481.617188 322.433594 C 481.617188 392.078125 455.289062 450.246094 411.894531 489.347656 C 397.835938 501.976562 384.285156 510.292969 375.332031 513.0625 C 370.855469 514.449219 367.765625 514.246094 366.660156 513.761719 C 366.109375 513.519531 365.917969 513.347656 365.636719 512.855469 C 365.355469 512.363281 365.03125 511.425781 364.988281 509.816406 C 364.8125 504.785156 367.742188 496.984375 374.054688 487.609375 C 380.367188 478.238281 389.796875 467.3125 401.425781 455.351562 C 424.679688 431.433594 456.695312 403.3125 490.488281 373.4375 C 538.890625 330.960938 575.429688 285.144531 594.480469 249.550781 C 598.988281 241.285156 601.835938 234.722656 603.300781 229.4375 C 604.035156 226.796875 604.441406 224.472656 604.40625 222.214844 C 604.371094 219.957031 603.898438 217.539062 602.125 215.5 C 601.238281 214.480469 600.03125 213.664062 598.789062 213.214844 C 597.550781 212.769531 596.308594 212.65625 595.175781 212.71875 C 592.90625 212.84375 590.964844 213.589844 588.984375 214.609375 C 585.027344 216.644531 580.859375 220 576.207031 224.652344 C 557.574219 243.035156 541.222656 267.035156 529.457031 293.257812 C 517.691406 319.480469 510.503906 347.933594 510.503906 375.3125 C 510.503906 420.96875 521.457031 459.667969 543.503906 487.164062 C 565.550781 514.660156 598.753906 530.472656 641.183594 530.472656 C 677.648438 530.472656 709.527344 515.40625 734.484375 489.816406 C 759.441406 464.226562 777.660156 428.222656 787.875 385.867188 C 788.566406 383 786.800781 380.117188 783.9375 379.425781 C 781.070312 378.738281 778.1875 380.5 777.496094 383.363281 C 767.636719 424.246094 750.113281 458.503906 726.84375 482.363281 C 703.574219 506.222656 674.738281 519.800781 641.183594 519.800781 C 601.359375 519.800781 571.890625 505.503906 551.832031 480.488281 C 531.769531 455.46875 521.179688 419.257812 521.179688 375.3125 C 521.179688 349.8125 527.949219 322.695312 539.195312 297.628906 C 550.441406 272.5625 566.160156 249.558594 583.730469 232.226562 C 587.917969 228.039062 591.585938 225.273438 593.871094 224.097656 C 595.011719 223.511719 595.792969 223.375 595.773438 223.375 C 595.761719 223.375 595.53125 223.386719 595.164062 223.253906 C 594.800781 223.125 594.34375 222.820312 594.070312 222.503906 C 593.523438 221.871094 593.722656 221.640625 593.734375 222.378906 C 593.746094 223.117188 593.570312 224.59375 593.015625 226.585938 C 591.910156 230.574219 589.375 236.621094 585.089844 244.476562 C 566.910156 278.445312 530.984375 323.699219 483.433594 365.425781 C 449.644531 395.296875 417.519531 423.484375 393.769531 447.914062 C 381.894531 460.128906 372.109375 471.390625 365.199219 481.648438 C 358.292969 491.90625 354.003906 501.179688 354.316406 510.144531 C 354.394531 513.023438 355.003906 515.769531 356.375 518.164062 C 357.746094 520.554688 359.925781 522.464844 362.375 523.539062 C 367.265625 525.683594 372.683594 525.054688 378.488281 523.257812 C 390.101562 519.664062 404.210938 510.597656 419.035156 497.28125 C 464.757812 456.082031 492.289062 394.777344 492.289062 322.433594 C 492.289062 276.785156 478.136719 238.726562 451.21875 212.257812 C 424.300781 185.789062 384.933594 171.191406 335.660156 171.1875 C 274.902344 171.191406 216.046875 196.980469 167.648438 235.894531 C 119.253906 274.8125 81.191406 326.894531 62.078125 380.371094 C 61.085938 383.148438 62.53125 386.199219 65.304688 387.191406 C 68.082031 388.183594 71.136719 386.738281 72.128906 383.964844 Z M 72.128906 383.964844"/><path pathLength="1" d="M 545.023438 157.675781 C 545.023438 162.300781 541.273438 166.046875 536.652344 166.046875 C 532.027344 166.046875 528.277344 162.300781 528.277344 157.675781 C 528.277344 153.050781 532.027344 149.304688 536.652344 149.304688 C 541.273438 149.304688 545.023438 153.050781 545.023438 157.675781"/></svg>
+ <div class="inner">
+  <p class="label">Agende sua avaliação</p>
+  <h2 data-up>Seu novo sorriso começa por <em>uma conversa.</em></h2>
+  <p class="lede" data-up>A primeira etapa é a consulta de diagnóstico: sem pressa, sem promessa, com clareza sobre o que o seu caso precisa.</p>
+  <div class="ctas" data-up><a class="btn" data-cta href="https://www.instagram.com/draeveliseborin/">Agendar avaliação</a></div>
+  <p class="resp">Não passo valores por mensagem. Não é mistério, é responsabilidade.</p>
+  <div class="info">
+   <div><h4>Endereço</h4><p>Aracati Office, sala 1411<br>Rua Urbano Santos, 155, Centro<br>Imperatriz–MA</p></div>
+   <div><h4>Instagram</h4><p><a href="https://www.instagram.com/draeveliseborin/">@draeveliseborin</a><br><a href="https://www.instagram.com/ateliefacialdraeveliseborin/">@ateliefacialdraeveliseborin</a></p></div>
+   <div><h4>Responsável técnica</h4><p>Dra. Evelise Borin<br>Cirurgiã-Dentista · CRO/MA 4061</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <img src="logo/01-logo-principal_branco.svg" alt="Dra. Evelise Borin · Ateliê Facial" width="160" height="125" loading="lazy">
+ <p>Odontologia que planeja · preserva · transforma</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+/* WhatsApp do Ateliê: só números, ex.: '5599999999999'. Vazio = botões levam ao contato/Instagram. */
+const WHATSAPP = '';
+const IG = 'https://www.instagram.com/draeveliseborin/';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+for (const a of $$('[data-cta]')) {
+  const msg = a.dataset.msg || 'Olá! Vim pelo site e gostaria de agendar uma consulta de diagnóstico no Ateliê.';
+  a.href = WHATSAPP ? 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg) : (a.closest('#contato') ? IG : '#contato');
+}
+
+/* dados */
+const cases = [['c-04', 'Lentes de contato dental'], ['c-faceta', 'Faceta × faceta: troca de trabalho antigo'], ['c-06', 'Naturalidade na cor'], ['c-3etapas', 'Três momentos do mesmo sorriso'], ['c-01', 'Proporção e forma'], ['c-05', 'Antes e depois'], ['c-5anos', 'Acompanhamento de 5 anos'], ['c-07', 'Harmonia do conjunto']];
+$('.gal').innerHTML = cases.map(([f, c]) => '<figure><div class="im"><img src="img/' + f + '.webp" alt="Antes e depois: ' + c + '" loading="lazy" width="855" height="1100"></div><figcaption>' + c + '</figcaption></figure>').join('');
+const faq = [
+ ['Quanto custa?', 'O investimento depende do que o seu caso precisa, e isso eu só sei avaliando de perto: dentes, gengiva, mordida e rosto. Por isso não passo valores por mensagem.'],
+ ['Vou ficar com “dente de tubarão”?', 'Esse medo vem de processos antigos. Aqui o objetivo é parecer seu, e o mock-up deixa você ver e sentir o resultado antes de decidir.'],
+ ['Lente quebra ou cai?', 'A cerâmica aguenta a mastigação, mas não impacto: gelo, osso, roer unha, abrir embalagem. Bem planejada e cimentada, não cai à toa. Quem tem bruxismo precisa de placa.'],
+ ['Quanto tempo dura?', 'Estudos de longo acompanhamento mostram altas taxas de sucesso quando há indicação correta, técnica e manutenção. Não prometo prazo; prometo critério e acompanhamento.'],
+ ['Só as de cima ou as duas arcadas?', 'Depende de quanto do arco inferior aparece quando você fala. Eu mostro o que cada caminho significa no seu rosto, e você decide.'],
+ ['Posso fazer só um dente?', 'Pode, se o dente aceitar ser tratado sozinho. É o caso mais difícil: a regra já está nos dentes vizinhos.'],
+ ['Tenho medo de dentista.', 'Isso precisa ser acolhido, não julgado. Sempre existe uma forma mais leve de começar, no seu tempo.']
+];
+$('.faq').innerHTML = faq.map(([q, a]) => '<details><summary>' + q + '<i aria-hidden="true"></i></summary><p class="ans">' + a + '</p></details>').join('');
+
+/* lentes: arquivo, posição na mesa (% x, % y, giro) e dente no sorriso (x, y, altura em fração da foto) */
+const LENS = [
+ ['u0', 22, 64, -74, .179, .313, .11], ['u1', 31, 80, 16, .238, .335, .15], ['u2', 39, 61, 104, .293, .363, .185],
+ ['u3', 49, 76, -10, .357, .375, .2], ['u4', 45, 57, 58, .443, .395, .21], ['u5', 57, 63, -32, .552, .395, .21],
+ ['u6', 63, 81, 86, .638, .382, .195], ['u7', 70, 61, 12, .70, .36, .18], ['u8', 78, 75, -112, .754, .332, .145], ['u9', 85, 63, 38, .796, .30, .11]
+];
+const EXTRA = [['l1', 14, 82, 140], ['l3', 27, 51, -22], ['l6', 89, 83, 70], ['l8', 55, 89, -150]];
+const NAT = { u0: 180, u1: 215, u2: 250, u3: 254, u4: 283, u5: 276, u6: 253, u7: 281, u8: 172, u9: 199, l1: 200, l3: 247, l6: 250, l8: 176 };
+const table = $('.ls-table');
+table.innerHTML = LENS.concat(EXTRA).map(l => '<div class="lens' + (l.length < 5 ? ' extra' : '') + '"><i class="sh"></i><img src="img/lens/lens-' + l[0] + '.webp" alt="" draggable="false"></div>').join('');
+const lensEls = $$('.lens:not(.extra)', table), extraEls = $$('.lens.extra', table);
+const stage = $('.ls-stage'), box = $('.ls-smile');
+let G0 = {};
+const layout = () => {
+  const W = stage.clientWidth, H = stage.clientHeight, mob = W < 700;
+  let bw, bh;
+  if (mob) { bw = W * 1.75; bh = bw / 1.502; } else if (W / H >= 1.502) { bw = W; bh = W / 1.502; } else { bh = H; bw = H * 1.502; }
+  const bx = (W - bw) / 2, by = mob ? H * .44 - bh / 2 : (H - bh) / 2;
+  Object.assign(box.style, { left: bx + 'px', top: by + 'px', width: bw + 'px', height: bh + 'px' });
+  G0 = { W, H, bw, bh, bx, by, base: Math.min(H * (mob ? .12 : .17), W * (mob ? .2 : .11)) };
+};
+layout();
+
+/* nav */
+const nav = $('.nav'), burger = $('.burger'), menu = $('#menu');
+const closeMenu = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.textContent = 'Menu'; };
+burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); burger.textContent = o ? 'Fechar' : 'Menu'; });
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') closeMenu(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+const bar = $('.progress');
+const onScroll = () => { nav.classList.toggle('solid', scrollY > 60); const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* mitos: risco quando entram na tela */
+const mythIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); mythIO.unobserve(e.target); } }), { rootMargin: '0px 0px -30% 0px' });
+$$('.myth').forEach(m => RM ? m.classList.add('on') : mythIO.observe(m));
+
+/* antes e depois */
+const ba = $('.ba'), range = $('input', ba);
+const setP = v => ba.style.setProperty('--p', v + '%');
+range.addEventListener('input', () => setP(range.value));
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+  ba.style.aspectRatio = t.dataset.ratio;
+  $('.after', ba).src = 'img/' + t.dataset.case + '-depois.webp';
+  $('.before', ba).src = 'img/' + t.dataset.case + '-antes.webp';
+  range.value = 50; setP(50);
+}));
+
+/* galeria */
+const gal = $('.gal');
+const step = d => { const f = gal.querySelector('figure'); gal.scrollBy({ left: d * (f.offsetWidth + 18), behavior: RM ? 'auto' : 'smooth' }); };
+$$('[data-g]').forEach(b => b.addEventListener('click', () => step(+b.dataset.g)));
+gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+
+/* método */
+const figs = $$('.m-media figure'), steps = $$('.steps li');
+let cur = 0, wasT;
+const stepIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const i = steps.indexOf(e.target); if (i === cur) return;
+  steps.forEach((s, k) => s.classList.toggle('on', k === i));
+  figs.forEach(f => f.classList.remove('was'));
+  figs[cur].classList.add('was'); figs[cur].classList.remove('on'); figs[i].classList.add('on'); cur = i;
+  clearTimeout(wasT); wasT = setTimeout(() => figs.forEach(f => f.classList.remove('was')), 1150);
+}), { rootMargin: '-45% 0px -45% 0px' });
+steps.forEach(s => stepIO.observe(s));
+
+/* palavras */
+const words = $('.words');
+words.innerHTML = words.textContent.trim().split(/\s+/).map(w => '<span class="w">' + w + '</span>').join(' ');
+
+/* motion */
+const G = window.gsap, ST = window.ScrollTrigger;
+if (RM || !G || !ST) {
+  document.documentElement.classList.add('no-motion');
+  $$('.myth').forEach(m => m.classList.add('on'));
+} else {
+  G.registerPlugin(ST);
+  ST.addEventListener('refreshInit', layout);
+
+  /* 1 · pins, em ordem de página */
+  const D = 2.2;
+  G.from('.hero .line > *', { yPercent: 115, duration: 1.3, ease: 'expo.out', stagger: .1, delay: D });
+  G.from('.hero [data-in]', { y: 26, opacity: 0, duration: 1, ease: 'power3.out', stagger: .1, delay: D + .3 });
+  G.fromTo('.hero-img', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'expo.inOut', delay: D - .25 });
+  G.to('.hero-sym path', { strokeDashoffset: 0, duration: 3, ease: 'power2.inOut', delay: D + .2 });
+  G.to('.hero-img img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* cena das lentes */
+  const tl = G.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: '.ls', start: 'top top', end: '+=260%', pin: true, scrub: .8, invalidateOnRefresh: true } });
+  const sc = n => G0.base * (NAT[n] / 283) / 200;
+  LENS.forEach((l, i) => {
+    const el = lensEls[i], sh = $('.sh', el);
+    tl.fromTo(el, { x: () => G0.W * l[1] / 100, y: () => G0.H * l[2] / 100, xPercent: -50, yPercent: -50, rotation: l[3], rotationX: 36, scale: () => sc(l[0]), transformPerspective: 900 },
+      { x: () => G0.bx + l[4] * G0.bw, y: () => G0.by + l[5] * G0.bh, rotation: 0, rotationX: 0, scale: () => l[6] * G0.bh / 200 * 1.02, duration: .42, ease: 'power3.inOut' }, .14 + Math.abs(i - 4.5) * .018);
+    tl.to(sh, { opacity: 0, duration: .12 }, .14);
+    tl.to(el, { opacity: 0, duration: .12, ease: 'none' }, .6 + Math.abs(i - 4.5) * .012);
+  });
+  EXTRA.forEach((l, i) => {
+    tl.fromTo(extraEls[i], { x: () => G0.W * l[1] / 100, y: () => G0.H * l[2] / 100, xPercent: -50, yPercent: -50, rotation: l[3], rotationX: 36, scale: () => sc(l[0]), transformPerspective: 900 },
+      { y: () => G0.H * (l[2] / 100 + .25), opacity: 0, duration: .22 }, .1);
+  });
+  tl.to('.ls-intro', { opacity: 0, y: -50, duration: .14 }, .1)
+    .fromTo('.ls-smile', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: .3 }, .36)
+    .to('.ls-dark', { opacity: 1, duration: .3 }, .36)
+    .to('.ls-scrim', { opacity: 1, duration: .16 }, .7)
+    .fromTo('.ls-final', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .16 }, .74)
+    .to({}, { duration: .12 }, .9);
+
+  /* a mesa responde ao mouse antes das lentes subirem */
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const rx = G.quickTo(table, 'rotationX', { duration: .8 }), ry = G.quickTo(table, 'rotationY', { duration: .8 });
+    stage.addEventListener('pointermove', e => { const k = Math.max(0, 1 - tl.scrollTrigger.progress * 9); rx((e.clientY / innerHeight - .5) * -6 * k); ry((e.clientX / innerWidth - .5) * 8 * k); });
+  }
+
+  /* trilho horizontal */
+  const mm = G.matchMedia();
+  mm.add('(min-width: 861px)', () => {
+    const track = $('.order-track');
+    const dist = () => track.scrollWidth - innerWidth;
+    const ht = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.order', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true } });
+    $$('.panel.step').forEach(p => {
+      G.to($('figure img', p), { scale: 1, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: ht, start: 'left right', end: 'right left', scrub: true } });
+      G.fromTo($('.big-word', p), { xPercent: 25 }, { xPercent: -25, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: ht, start: 'left right', end: 'right left', scrub: true } });
+      G.fromTo($('.txt', p), { y: 50, opacity: 0 }, { y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: p, containerAnimation: ht, start: 'left 75%', end: 'left 25%', scrub: true } });
+    });
+  });
+
+  /* diagnóstico: a linha de luz percorre a arcada */
+  mm.add('(min-width: 861px)', () => {
+    const img = $('.dx-img'), items = $$('.dx-col li'), q = $('.dx-q');
+    ST.create({ trigger: '.dx', start: 'top top', end: '+=170%', pin: true, scrub: true, onUpdate: s => {
+      const p = Math.min(1, s.progress / .9);
+      img.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+      items.forEach(li => li.classList.toggle('on', p >= +li.dataset.t));
+      q.classList.toggle('on', p > .95);
+    } });
+    return () => { img.style.removeProperty('--p'); items.forEach(li => li.classList.remove('on')); q.classList.remove('on'); };
+  });
+
+  /* 2 · efeitos sem pin, depois dos pins */
+  G.to('.words .w', { opacity: 1, stagger: .06, ease: 'none', scrollTrigger: { trigger: '.words', start: 'top 78%', end: 'bottom 45%', scrub: true } });
+  $$('.about-img, .at-img, .ba').forEach(el => G.fromTo(el, { clipPath: 'inset(14% 8% 14% 8%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 40%', scrub: true } }));
+  [['.about-img img', '#dra'], ['.at-img img', '#atelie']].forEach(([i, t]) => G.to(i, { yPercent: -14, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  G.to('.about-sig path', { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.about-img', start: 'top 60%', end: 'bottom 70%', scrub: true } });
+  G.to('.final .draw path', { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '#contato', start: 'top 75%', end: 'center center', scrub: true } });
+  const rise = (sel, y, d, st) => { G.set(sel, { y, opacity: 0 }); ST.batch(sel, { start: 'top 94%', once: true, onEnter: b => G.to(b, { y: 0, opacity: 1, duration: d, ease: 'power3.out', stagger: st, overwrite: true }) }); };
+  rise('[data-up]', 40, 1, .08);
+  rise('.gal figure, .services li, .tl li, details', 24, .8, .05);
+
+  addEventListener('load', () => ST.refresh());
+}
+}
+</script>
+</body>
+</html>
